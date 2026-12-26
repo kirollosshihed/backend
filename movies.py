@@ -1,8 +1,19 @@
-movies = []
+import json
+
+def load_movies():
+    try:
+        with open ("movies.json") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+
+movies = load_movies()
 
 def add_movies(movie_list):
     for movie in movie_list:
-        movies.append(movie)
+        movie = movie.strip()
+        if movie != "":    
+            movies.append(movie)
     print("Movies added successfully!")
 
 def save_movies():

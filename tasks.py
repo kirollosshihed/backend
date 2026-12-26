@@ -1,6 +1,13 @@
 import json
 
-tasks = []
+def load_tasks():
+    try:                                   
+        with open("tasks.json") as file:   
+            return json.load(file)         
+    except FileNotFoundError:               
+        return []                           
+
+tasks = load_tasks()                       
 
 def add_tasks(task_list):                  
     for task in task_list: 
